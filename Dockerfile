@@ -76,6 +76,10 @@ LABEL service="${SERVICE}"
 FROM node-toolchain AS video-dependencies
 WORKDIR /build/video-pipeline
 COPY video-pipeline/package.json video-pipeline/package-lock.json ./
+# onnxruntime-node's install script otherwise downloads optional CUDA (GPU)
+# binaries from a GitHub release; that asset now 404s and fails the build.
+# The video worker runs on CPU, which the npm package already bundles.
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 RUN npm ci --omit=dev --no-audit --no-fund
 
 # ---- Stage 6: dedicated video queue runtime ----------------------------
