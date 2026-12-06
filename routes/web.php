@@ -14,6 +14,7 @@ use App\Http\Controllers\Chat\ChatStreamController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Exports\ChatExportController;
 use App\Http\Controllers\Exports\InterpretationExportController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\Notifications\NotificationController;
@@ -28,7 +29,7 @@ use App\Jobs\RecordOrganizationActivity;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', HomeController::class)->name('home');
 Route::get('ready', ReadinessController::class)->name('ready');
 Route::get('locale/{locale}', function (string $locale) {
     abort_unless(in_array($locale, ['en', 'hi', 'gu', 'mr'], true), 404);
