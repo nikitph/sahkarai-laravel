@@ -6,6 +6,8 @@ import {
     LayoutGrid,
     UsersRound,
     Building2,
+    Contact,
+    FileText,
     Settings2,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -55,7 +57,15 @@ export function AppSidebar() {
               ]
             : []),
         ...(product?.role === 'saas_admin'
-            ? [{ title: t('ops'), href: '/ops', icon: Gauge }]
+            ? [
+                  { title: t('ops'), href: '/ops', icon: Gauge },
+                  {
+                      title: 'Resources',
+                      href: '/ops/resources',
+                      icon: FileText,
+                  },
+                  { title: 'Leads', href: '/ops/leads', icon: Contact },
+              ]
             : []),
     ];
 

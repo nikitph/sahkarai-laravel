@@ -8,8 +8,12 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\Ops\OpsDashboardController;
+use App\Http\Controllers\Ops\ResourceController as OpsResourceController;
+use App\Http\Controllers\Ops\ResourceLeadController as OpsResourceLeadController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ReadinessController;
+use App\Http\Controllers\Resources\ResourceController;
+use App\Http\Controllers\Resources\ResourceLeadController;
 use App\Http\Controllers\Webhooks\RazorpayWebhookController;
 use App\Jobs\AlwaysFails;
 use App\Jobs\RecordOrganizationActivity;
@@ -18,6 +22,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 Route::get('ready', ReadinessController::class)->name('ready');
+
+Route::get('resources', [ResourceController::class, 'index'])->name('resources.index');
+Route::post('resources/leads', [ResourceLeadController::class, 'store'])->middleware('throttle:10,1')->name('resources.leads.store');
+Route::delete('resources/leads/current', [ResourceLeadController::class, 'destroy'])->name('resources.leads.forget');
+Route::get('resources/{resource:slug}/download', [ResourceController::class, 'download'])->middleware('throttle:30,1')->name('resources.download');
+Route::get('resources/{resource:slug}/cover', [ResourceController::class, 'cover'])->name('resources.cover');
 Route::get('locale/{locale}', function (string $locale) {
     abort_unless(in_array($locale, ['en', 'hi', 'gu', 'mr'], true), 404);
     session(['locale' => $locale]);
@@ -86,6 +96,12 @@ Route::middleware(['auth'])->group(function () {
 
     Route::middleware('admin')->prefix('ops')->name('ops.')->group(function () {
         Route::get('/', OpsDashboardController::class)->name('dashboard');
+        Route::get('resources', [OpsResourceController::class, 'index'])->name('resources.index');
+        Route::post('resources', [OpsResourceController::class, 'store'])->name('resources.store');
+        Route::patch('resources/{resource}', [OpsResourceController::class, 'update'])->name('resources.update');
+        Route::delete('resources/{resource}', [OpsResourceController::class, 'destroy'])->name('resources.destroy');
+        Route::get('leads', [OpsResourceLeadController::class, 'index'])->name('leads.index');
+        Route::get('leads/export', [OpsResourceLeadController::class, 'export'])->name('leads.export');
     });
 
     Route::post('conformance/queue', function () {

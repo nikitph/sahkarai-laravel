@@ -16,6 +16,18 @@ Controllers validate and shape HTTP responses. Stateful domain transitions live 
 
 The public homepage (`/`) is a static Inertia page. Its News tabs show a fixed snapshot taken when the circulars archive was retired; nothing feeds them.
 
+## Resources (gated PDF downloads)
+
+`/resources` lists published PDFs. Downloading one requires a name, email and phone:
+
+`Download → lead modal → POST /resources/leads (validate, upsert lead by email, set encrypted 30-day cookie) → GET /resources/{slug}/download (policy → resolve lead from cookie → log download → stream file)`
+
+- `resource_files`, `resource_leads` and `resource_downloads` are platform-owned, not tenant data: there is no `organization_id`, every visitor sees the same published set, and only SaaS admins manage files (`/ops/resources`) or read leads (`/ops/leads`, CSV export).
+- The lead cookie holds only the lead ID inside Laravel's encrypted cookie, so it cannot be forged. "Not you?" expires the cookie; the lead row stays.
+- A download without a valid lead cookie redirects to `/resources?download={slug}`, which reopens the form. Drafts return 404 to everyone but admins.
+- Uploads are content-sniffed PDFs up to 25 MB with optional 4 MB covers, stored on the `sahkarai.storage_disk` disk under `resources/`. Uploads, edits, deletions and lead exports are audited.
+- Lead details are personal data. The CSV export prefixes cells that start with `= + - @` so visitor-typed text never runs as a spreadsheet formula.
+
 ## Ownership and authorization
 
 Product data is user-owned. Individual subscriptions, notifications and their deliveries are reached through their owning user or protected by policies. SaaS admins receive operations metadata but cannot impersonate users.
