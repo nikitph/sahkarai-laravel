@@ -24,6 +24,7 @@ Open `http://localhost:8002` and sign in with one of the seeded accounts:
 ## What the foundation provides
 
 - the public homepage at `/`
+- `/resources`: published PDFs that unlock after a visitor leaves name, email and phone; admins upload files at `/ops/resources` and read or export leads at `/ops/leads`
 - registration, sign-in, passkeys, two-factor authentication, and password reset
 - organizations, memberships, invitations, roles, and tenant isolation through `TenantContext`
 - Free, Insight, Intelligence, and Personalized tiers; individual and 2–25 seat organization plans
