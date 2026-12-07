@@ -21,7 +21,7 @@ class RemoveOrganizationMember
             $organization->members()->whereKey($member)->lockForUpdate()->firstOrFail();
             OrganizationSeat::query()->where('user_id', $member->getKey())->delete();
             $organization->members()->detach($member);
-            $member->update(['tier' => Tier::Free, 'credits_balance' => 0, 'credits_reset_at' => null]);
+            $member->update(['tier' => Tier::Free]);
             if ($member->current_organization_id === $organization->getKey()) {
                 $member->update(['current_organization_id' => null]);
             }

@@ -51,7 +51,7 @@ class ApplyPendingSubscriptionChanges implements ShouldQueue
                             $organizationEntitlements->deactivate($subscription);
                         }
                     } else {
-                        $user->update(['tier' => $target, 'credits_balance' => $target->canChat() ? $user->credits_balance : 0]);
+                        $user->update(['tier' => $target]);
                     }
                     $subscription->update([
                         'tier' => $target,

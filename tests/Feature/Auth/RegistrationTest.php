@@ -93,7 +93,6 @@ class RegistrationTest extends TestCase
         $response->assertRedirect(route('members.index', absolute: false));
         $this->assertSame($organization->id, $user->current_organization_id);
         $this->assertSame(Tier::Tier2, $user->refresh()->tier);
-        $this->assertSame(200, $user->credits_balance);
         $this->assertSame('local', $subscription->provider);
         $this->assertSame(SubscriptionStatus::Active, $subscription->status);
         $this->assertSame(6, $subscription->seat_quantity);

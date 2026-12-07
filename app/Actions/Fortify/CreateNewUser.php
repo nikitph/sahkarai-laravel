@@ -67,7 +67,6 @@ class CreateNewUser implements CreatesNewUsers
                 'tier' => Tier::Free,
                 'status' => SubscriptionStatus::Free,
             ]);
-            $user->notificationPreference()->create();
 
             return $user->refresh();
         });

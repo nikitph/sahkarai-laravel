@@ -21,7 +21,7 @@ The Laravel deployment kit now composes four established tools:
 
 Application support added with the kit includes:
 
-- a `/ready` endpoint that checks PostgreSQL, cache/Redis, and regulatory
+- a `/ready` endpoint that checks PostgreSQL, cache/Redis, and
   storage;
 - environment-driven Kamal hosts instead of a hard-coded production IP;
 - optional S3-compatible DigitalOcean Spaces configuration;
@@ -81,7 +81,7 @@ droplet at `168.144.27.66` remained active.
   and secrets described in `docs/DEPLOYMENT-AUTOMATION.md`.
 - Decide whether the existing production droplet will be imported into
   OpenTofu state or replaced through a separately approved migration.
-- Move regulatory originals and extracted artifacts to durable object storage
+- Move stored files to durable object storage
   before relying on droplet recreation.
 - Configure encrypted PostgreSQL backups and complete a restore drill.
 - Use a stable-egress runner or another deliberate strategy for the

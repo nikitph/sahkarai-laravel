@@ -47,7 +47,7 @@ export default function Billing({
     teamBillingEnabled,
 }: {
     subscription: Subscription;
-    plans: Record<string, { monthly_price: number; monthly_credits: number }>;
+    plans: Record<string, { monthly_price: number }>;
     checkout: Checkout;
     teamBillingEnabled: boolean;
 }) {
@@ -123,52 +123,36 @@ export default function Billing({
         document.head.appendChild(script);
     }, [checkout]);
 
+    // Plan features belonged to the retired circulars product and will be
+    // redefined with SahkarAI's new products.
     const tiers = [
         {
             id: 'free',
             name: 'Free',
             icon: FileText,
-            description: 'The original regulatory archive.',
-            features: [
-                'Browse and search the archive',
-                'Download original publications',
-            ],
+            description: 'Get started with SahkarAI.',
+            features: [] as string[],
         },
         {
             id: 'tier_1',
             name: 'Insight',
             icon: Sparkles,
-            description: 'Understand and monitor every update.',
-            features: [
-                'Everything in Free',
-                'Four-language interpretations',
-                'Markdown & PDF exports',
-                'In-app and email alerts',
-            ],
+            description: 'For individual members.',
+            features: [] as string[],
         },
         {
             id: 'tier_2',
             name: 'Intelligence',
             icon: Bot,
-            description: 'Explore each publication with grounded AI.',
-            features: [
-                'Everything in Insight',
-                'Private document-scoped AI chat',
-                `${plans.tier_2.monthly_credits} chat credits each cycle`,
-                'JSON, Markdown & PDF chat exports',
-            ],
+            description: 'For teams that rely on SahkarAI every day.',
+            features: [] as string[],
         },
         {
             id: 'tier_3',
             name: 'Personalized',
             icon: SlidersHorizontal,
-            description: 'Shape the AI workspace around how you work.',
-            features: [
-                'Everything in Intelligence',
-                'Personalized LLM chat configuration',
-                'Custom response style and detail',
-                `${plans.tier_3.monthly_credits} chat credits each cycle`,
-            ],
+            description: 'SahkarAI shaped around how you work.',
+            features: [] as string[],
         },
     ];
 
@@ -182,12 +166,11 @@ export default function Billing({
                         plans
                     </Badge>
                     <h1 className="text-3xl font-semibold md:text-4xl">
-                        Choose how deeply you want to understand
+                        Choose your plan
                     </h1>
                     <p className="mt-3 text-muted-foreground">
-                        Your archive remains available on every plan. Upgrade
-                        when interpretations or document-grounded AI become
-                        valuable.
+                        Plan features are being refreshed as SahkarAI's new
+                        products launch.
                     </p>
                     {teamBillingEnabled && (
                         <Button variant="outline" className="mt-5" asChild>
@@ -224,8 +207,8 @@ export default function Billing({
                 {subscription.tier === 'tier_1' && (
                     <div className="mx-auto mb-6 max-w-3xl rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-center text-sm text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/30 dark:text-indigo-100">
                         Upgrading to Intelligence is prorated for the remainder
-                        of your current billing cycle. Prorated chat credits are
-                        granted only after Razorpay confirms payment.
+                        of your current billing cycle and takes effect after
+                        Razorpay confirms payment.
                     </div>
                 )}
                 <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">

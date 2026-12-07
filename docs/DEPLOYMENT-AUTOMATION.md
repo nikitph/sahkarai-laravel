@@ -56,7 +56,7 @@ verified revision on `main` triggers `deploy production`.
    verified commit SHA.
 6. A database backup runs before migrations when backups are enabled.
 7. Kamal activates the new application release and then Reverb.
-8. `ops/verify-production` checks liveness, database, cache, regulatory
+8. `ops/verify-production` checks liveness, database, cache,
    storage, authentication redirects, SSE, and Reverb.
 9. A failed post-deployment fidelity check rolls the containers back to the
    previously active image.
@@ -122,7 +122,7 @@ Repository or environment variables:
 | `BACKUP_ENABLED` | Enables pre-deploy and scheduled database backups |
 | `REGULATORY_STORAGE_DISK` | Use `s3` after object-storage migration |
 | `SPACES_REGION` | Spaces region, currently `blr1` |
-| `SPACES_BUCKET_NAME` | Regulatory originals and backup bucket |
+| `SPACES_BUCKET_NAME` | Stored files and backup bucket |
 | `SPACES_ENDPOINT` | For example `https://blr1.digitaloceanspaces.com` |
 | `CREATE_SPACES_BUCKET` | Whether OpenTofu creates the application bucket |
 | `TOFU_STATE_BUCKET` | Existing private state bucket |
@@ -150,7 +150,6 @@ Deployment:
 - `POSTGRES_PASSWORD`
 - `REVERB_APP_SECRET`
 - `DEEPSEEK_API_KEY`
-- `KIMI_API_KEY`
 - the Razorpay keys and plan IDs already listed in the workflow
 
 Durable storage and backups:
@@ -241,7 +240,7 @@ extracted text have been copied and verified in Spaces.
 The migration sequence is:
 
 1. create the private versioned bucket;
-2. copy every `storage/app` regulatory object while the application still uses
+2. copy every `storage/app` object while the application still uses
    `local`;
 3. compare object counts and SHA-256 values;
 4. set `REGULATORY_STORAGE_DISK=s3` in the production environment;
@@ -271,7 +270,7 @@ If the droplet is deleted:
 5. restore PostgreSQL with the host restore command;
 6. deploy the verified image;
 7. run production fidelity checks;
-8. confirm regulatory objects directly from Spaces.
+8. confirm stored objects directly from Spaces.
 
 Backups are not considered valid until a restore has been tested on a separate
 database or disposable host.

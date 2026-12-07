@@ -4,22 +4,22 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <meta name="description" content="Regulatory circulars, interpreted with context and traceability.">
+        <meta name="description" content="The intelligence layer for India&#039;s credit cooperatives, simplifying compliance, taxation, cybersecurity and capacity-building.">
 
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="SahkarAI">
-        <meta property="og:title" content="SahkarAI — Regulatory intelligence">
-        <meta property="og:description" content="Discover, understand and investigate regulatory circulars with source-grounded AI.">
+        <meta property="og:title" content="SahkarAI — The intelligence layer for credit cooperatives">
+        <meta property="og:description" content="The intelligence layer for India&#039;s credit cooperatives, simplifying compliance, taxation, cybersecurity and capacity-building.">
         <meta property="og:url" content="{{ url()->current() }}">
         <meta property="og:image" content="{{ url('/social-preview.png') }}">
         <meta property="og:image:type" content="image/png">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
-        <meta property="og:image:alt" content="SahkarAI regulatory intelligence">
+        <meta property="og:image:alt" content="SahkarAI">
 
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="SahkarAI — Regulatory intelligence">
-        <meta name="twitter:description" content="Discover, understand and investigate regulatory circulars with source-grounded AI.">
+        <meta name="twitter:title" content="SahkarAI — The intelligence layer for credit cooperatives">
+        <meta name="twitter:description" content="The intelligence layer for India&#039;s credit cooperatives, simplifying compliance, taxation, cybersecurity and capacity-building.">
         <meta name="twitter:image" content="{{ url('/social-preview.png') }}">
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}

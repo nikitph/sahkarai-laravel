@@ -23,7 +23,7 @@ class ReadinessController
                 return $ready === 'ready';
             },
             'storage' => function (): bool {
-                $disk = Storage::disk(config('sahkarai.ingestion.storage_disk'));
+                $disk = Storage::disk(config('sahkarai.storage_disk'));
                 $path = 'health/'.Str::uuid().'.txt';
 
                 try {

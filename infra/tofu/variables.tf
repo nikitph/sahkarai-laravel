@@ -73,7 +73,7 @@ variable "enable_droplet_backups" {
 }
 
 variable "create_spaces_bucket" {
-  description = "Create a private, versioned Spaces bucket for regulatory originals and backups."
+  description = "Create a private, versioned Spaces bucket for stored files and backups."
   type        = bool
   default     = false
 }

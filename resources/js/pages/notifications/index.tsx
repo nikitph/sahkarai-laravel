@@ -1,9 +1,8 @@
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import { Bell, CheckCheck } from 'lucide-react';
-import type { FormEvent } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { useT } from '@/lib/i18n';
 
 type Notice = {
@@ -11,46 +10,25 @@ type Notice = {
     title: string;
     body: string;
     type: string;
-    data: { document_id?: number };
     read_at: string | null;
     created_at: string;
 };
-type Prefs = {
-    source_rbi: boolean;
-    source_income_tax: boolean;
-    source_gst: boolean;
-    source_cbic: boolean;
-    source_nabard: boolean;
-    source_rbi_cadence: string;
-    source_income_tax_cadence: string;
-    source_gst_cadence: string;
-    source_cbic_cadence: string;
-    source_nabard_cadence: string;
-};
 export default function Notifications({
     notifications,
-    preferences,
 }: {
     notifications: { data: Notice[] };
-    preferences: Prefs;
 }) {
     const t = useT();
-    const form = useForm({ ...preferences });
-    const submit = (e: FormEvent) => {
-        e.preventDefault();
-        form.patch('/notifications/preferences');
-    };
 
     return (
         <>
             <Head title={t('notifications')} />
-            <div className="mx-auto grid w-full max-w-6xl gap-6 p-4 md:p-8 lg:grid-cols-[1fr_340px]">
+            <div className="mx-auto w-full max-w-4xl p-4 md:p-8">
                 <main>
                     <div className="mb-6 flex items-end justify-between">
                         <div>
                             <Badge variant="secondary" className="mb-3">
-                                <Bell className="mr-1 size-3" /> Your regulatory
-                                watchlist
+                                <Bell className="mr-1 size-3" /> Account updates
                             </Badge>
                             <h1 className="text-3xl font-semibold">
                                 {t('notifications')}
@@ -90,26 +68,6 @@ export default function Notifications({
                                             {n.body}
                                         </p>
                                         <div className="mt-3 flex gap-2">
-                                            {n.data.document_id && (
-                                                <Button
-                                                    size="sm"
-                                                    variant="outline"
-                                                    onClick={() => {
-                                                        router.patch(
-                                                            `/notifications/${n.id}/read`,
-                                                            {},
-                                                            {
-                                                                onSuccess: () =>
-                                                                    router.visit(
-                                                                        `/archive/${n.data.document_id}`,
-                                                                    ),
-                                                            },
-                                                        );
-                                                    }}
-                                                >
-                                                    Open document
-                                                </Button>
-                                            )}
                                             {!n.read_at && (
                                                 <Button
                                                     size="sm"
@@ -135,91 +93,6 @@ export default function Notifications({
                         )}
                     </div>
                 </main>
-                <aside>
-                    <Card className="sticky top-6 rounded-2xl">
-                        <CardHeader>
-                            <CardTitle className="text-base">
-                                Delivery preferences
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <form onSubmit={submit} className="space-y-5">
-                                <fieldset>
-                                    <legend className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                        Sources
-                                    </legend>
-                                    {[
-                                        ['source_rbi', 'RBI'],
-                                        ['source_income_tax', 'Income Tax'],
-                                        ['source_gst', 'GST'],
-                                        ['source_cbic', 'CBIC'],
-                                        ['source_nabard', 'NABARD'],
-                                    ].map(([key, label]) => (
-                                        <div
-                                            key={key}
-                                            className="space-y-2 border-b py-3 text-sm"
-                                        >
-                                            <label className="flex items-center justify-between">
-                                                <span>{label}</span>
-                                                <input
-                                                    type="checkbox"
-                                                    checked={
-                                                        form.data[
-                                                            key as keyof Prefs
-                                                        ] as boolean
-                                                    }
-                                                    onChange={(e) =>
-                                                        form.setData(
-                                                            key as keyof Prefs,
-                                                            e.target
-                                                                .checked as never,
-                                                        )
-                                                    }
-                                                    className="size-4 accent-indigo-600"
-                                                />
-                                            </label>
-                                            <select
-                                                value={
-                                                    form.data[
-                                                        `${key}_cadence` as keyof Prefs
-                                                    ] as string
-                                                }
-                                                onChange={(e) =>
-                                                    form.setData(
-                                                        `${key}_cadence` as keyof Prefs,
-                                                        e.target.value as never,
-                                                    )
-                                                }
-                                                className="h-8 w-full rounded-md border bg-background px-2 text-xs"
-                                            >
-                                                <option value="immediate">
-                                                    Immediate email
-                                                </option>
-                                                <option value="daily_digest">
-                                                    Daily digest
-                                                </option>
-                                                <option value="weekly_digest">
-                                                    Weekly digest
-                                                </option>
-                                            </select>
-                                        </div>
-                                    ))}
-                                </fieldset>
-                                <p className="rounded-xl bg-muted/60 p-3 text-xs text-muted-foreground">
-                                    In-app updates arrive immediately. Email is
-                                    delivered using the cadence selected for
-                                    each source.
-                                </p>
-                                <Button
-                                    className="w-full"
-                                    disabled={form.processing}
-                                >
-                                    Save preferences
-                                </Button>
-                            </form>
-                        </CardContent>
-                    </Card>
-                </aside>
             </div>
         </>
     );

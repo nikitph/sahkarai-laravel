@@ -27,9 +27,6 @@ class ProfileController extends Controller
             'mustVerifyEmail' => false,
             'status' => $request->session()->get('status'),
             'subscription' => $user->subscription,
-            'creditLedger' => $user->tier->canChat()
-                ? $user->creditLedger()->latest()->limit(20)->get(['id', 'amount', 'balance_after', 'reason', 'created_at'])
-                : [],
         ]);
     }
 

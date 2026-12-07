@@ -22,9 +22,9 @@ grep -Fq '"component":"welcome"' <<< "$homepage"
 login="$(curl "${curl_options[@]}" "$app_url/login")"
 grep -Fq '"component":"auth\/login"' <<< "$login"
 
-archive_status="$(curl --silent --output /dev/null --write-out '%{http_code}' "$app_url/archive")"
-[[ "$archive_status" == "302" ]] || {
-  echo "Expected /archive to redirect unauthenticated traffic; received HTTP $archive_status." >&2
+dashboard_status="$(curl --silent --output /dev/null --write-out '%{http_code}' "$app_url/dashboard")"
+[[ "$dashboard_status" == "302" ]] || {
+  echo "Expected /dashboard to redirect unauthenticated traffic; received HTTP $dashboard_status." >&2
   exit 1
 }
 

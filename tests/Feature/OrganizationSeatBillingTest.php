@@ -89,7 +89,7 @@ class OrganizationSeatBillingTest extends TestCase
         ]);
     }
 
-    public function test_local_approval_activates_the_plan_owner_seat_and_credits_without_razorpay(): void
+    public function test_local_approval_activates_the_plan_and_owner_seat_without_razorpay(): void
     {
         $owner = User::factory()->create();
         $gateway = Mockery::mock(BillingGateway::class);
@@ -111,15 +111,9 @@ class OrganizationSeatBillingTest extends TestCase
         $this->assertSame(10, $subscription->seat_quantity);
         $this->assertSame(1000, $subscription->discount_basis_points);
         $this->assertSame(Tier::Tier2, $owner->refresh()->tier);
-        $this->assertSame(200, $owner->credits_balance);
 
         app(TenantContext::class)->set($subscription->organization);
         $this->assertSame(OrganizationSeatStatus::Active, OrganizationSeat::query()->firstOrFail()->status);
-        $this->assertDatabaseHas('credit_ledger', [
-            'user_id' => $owner->id,
-            'amount' => 200,
-            'reason' => 'grant_cycle',
-        ]);
     }
 
     public function test_team_billing_page_preserves_shared_organization_navigation_props(): void
@@ -162,7 +156,7 @@ class OrganizationSeatBillingTest extends TestCase
             && $request['notes']['organization_id'] === (string) $organization->id);
     }
 
-    public function test_signed_lifecycle_events_activate_owner_and_grant_credits_once(): void
+    public function test_signed_lifecycle_events_activate_the_owner_idempotently(): void
     {
         Notification::fake();
         [$owner, $organization] = $this->organization('Lifecycle Co');
@@ -192,7 +186,6 @@ class OrganizationSeatBillingTest extends TestCase
             ]]],
         ]);
         $this->assertSame(Tier::Tier2, $owner->refresh()->tier);
-        $this->assertSame(0, $owner->credits_balance);
         $this->assertSame(OrganizationSeatStatus::Active, OrganizationSeat::query()->firstOrFail()->status);
 
         $payload = [
@@ -207,8 +200,8 @@ class OrganizationSeatBillingTest extends TestCase
         app(ProcessRazorpayWebhook::class)->handle('team_charged', $payload);
         app(ProcessRazorpayWebhook::class)->handle('team_charged', $payload);
 
-        $this->assertSame(200, $owner->refresh()->credits_balance);
-        $this->assertDatabaseCount('credit_ledger', 1);
+        $this->assertSame(Tier::Tier2, $owner->refresh()->tier);
+        $this->assertDatabaseCount('processed_webhooks', 2);
         $this->assertSame(Tier::Tier2, $subscription->refresh()->tier);
     }
 
@@ -247,7 +240,6 @@ class OrganizationSeatBillingTest extends TestCase
 
         $this->assertTrue($organization->members()->whereKey($member)->exists());
         $this->assertSame(Tier::Tier2, $member->refresh()->tier);
-        $this->assertSame(200, $member->credits_balance);
         $this->assertDatabaseHas('organization_seats', [
             'organization_id' => $organization->id,
             'user_id' => $member->id,
