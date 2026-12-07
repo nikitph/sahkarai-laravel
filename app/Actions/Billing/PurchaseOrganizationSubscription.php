@@ -108,11 +108,7 @@ class PurchaseOrganizationSubscription
                     'provider_payload' => $provider,
                 ]);
             } else {
-                $this->entitlements->activate(
-                    $subscription->refresh(),
-                    "local-approval-{$subscription->getKey()}",
-                    true,
-                );
+                $this->entitlements->activate($subscription->refresh());
             }
 
             $this->audit->recordAs($purchaser, 'organization.subscription.created', $subscription, [

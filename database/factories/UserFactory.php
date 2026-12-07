@@ -55,14 +55,14 @@ class UserFactory extends Factory
         return $this->state(fn () => ['tier' => Tier::Tier1]);
     }
 
-    public function tier2(int $credits = 200): static
+    public function tier2(): static
     {
-        return $this->state(fn () => ['tier' => Tier::Tier2, 'credits_balance' => $credits]);
+        return $this->state(fn () => ['tier' => Tier::Tier2]);
     }
 
-    public function tier3(int $credits = 200): static
+    public function tier3(): static
     {
-        return $this->state(fn () => ['tier' => Tier::Tier3, 'credits_balance' => $credits]);
+        return $this->state(fn () => ['tier' => Tier::Tier3]);
     }
 
     public function admin(): static

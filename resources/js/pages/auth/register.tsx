@@ -1,5 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
-import { Building2, Check, UserRound } from 'lucide-react';
+import { Building2, UserRound } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
@@ -11,7 +11,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
-type Plan = { monthly_price: number; monthly_credits: number };
+type Plan = { monthly_price: number };
 type Discount = { min: number; max: number; percent: number };
 type OrganizationBilling = {
     enabled: boolean;
@@ -271,13 +271,6 @@ export default function Register({
                                                     )}{' '}
                                                     / seat
                                                 </p>
-                                                {plan.monthly_credits > 0 && (
-                                                    <p className="mt-2 flex items-center gap-1 text-xs">
-                                                        <Check className="size-3 text-emerald-600" />
-                                                        {plan.monthly_credits}{' '}
-                                                        credits
-                                                    </p>
-                                                )}
                                             </button>
                                         ))}
                                     </div>

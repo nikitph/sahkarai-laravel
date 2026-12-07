@@ -15,6 +15,8 @@ import AnimatedMark from '@/components/home/animated-mark';
 import AsciiField from '@/components/home/ascii-field';
 import HalftoneMorph from '@/components/home/halftone-morph';
 import type { ShapeName } from '@/components/home/halftone-shapes';
+import { NEWS } from '@/components/home/news-snapshot';
+import type { NewsChannel } from '@/components/home/news-snapshot';
 
 /*
  * The SahkarAI homepage. Light only. The mark's geometry, the lockup and the
@@ -22,21 +24,6 @@ import type { ShapeName } from '@/components/home/halftone-shapes';
  * the ASCII field and the halftone silhouettes are this page's own. Copy
  * follows the claim guardrails in sahkar-visuals/promo/BRIEF.md.
  */
-
-type NewsItem = {
-    id: number;
-    title: string;
-    reference_number: string | null;
-    published_at: string | null;
-    source_url: string | null;
-};
-
-type NewsChannel = {
-    key: string;
-    label: string;
-    tracked: boolean;
-    items: NewsItem[];
-};
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -697,9 +684,8 @@ function News({ channels }: { channels: NewsChannel[] }) {
                             What the regulators <Accent>published.</Accent>
                         </h2>
                         <p className="mt-6 max-w-[50ch] text-lg leading-[1.6]">
-                            The latest publications in the SahkarAI archive, by
-                            source. Each links to the original on the
-                            regulator's own site.
+                            Recent publications, by source. Each links to the
+                            original on the regulator's own site.
                         </p>
                     </Reveal>
                     <Reveal delay={0.1}>
@@ -845,9 +831,7 @@ function News({ channels }: { channels: NewsChannel[] }) {
                                             </ul>
                                         ) : (
                                             <p className="py-12 text-(--home-muted)">
-                                                {channel.tracked
-                                                    ? `No ${channel.label} publications in the archive yet.`
-                                                    : `${channel.label} circulars are not in the archive yet.`}
+                                                {`${channel.label} updates are coming soon.`}
                                             </p>
                                         )}
                                     </motion.div>
@@ -907,7 +891,7 @@ function Footer() {
     );
 }
 
-export default function Welcome({ news }: { news: NewsChannel[] }) {
+export default function Welcome() {
     return (
         <MotionConfig reducedMotion="user">
             <Head title="The intelligence layer for India's credit cooperatives">
@@ -922,7 +906,7 @@ export default function Welcome({ news }: { news: NewsChannel[] }) {
                     <Pillars />
                     <Products />
                     <About />
-                    <News channels={news} />
+                    <News channels={NEWS} />
                 </main>
                 <Footer />
             </div>

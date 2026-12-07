@@ -71,7 +71,6 @@ env:
     SESSION_DRIVER: database
     QUEUE_CONNECTION: redis
     CACHE_STORE: redis
-    EXPLAINER_VIDEO_ENABLED: "false"
     REGULATORY_STORAGE_DISK: <%= ENV.fetch("REGULATORY_STORAGE_DISK", "local") %>
     AWS_DEFAULT_REGION: "<%= ENV.fetch("SPACES_REGION", "blr1") %>"
     AWS_BUCKET: "<%= ENV.fetch("SPACES_BUCKET_NAME", "") %>"
@@ -81,13 +80,6 @@ env:
     REDIS_HOST: sahkarai-laravel-redis
     REDIS_PORT: "6379"
     REDIS_QUEUE_RETRY_AFTER: "660"
-
-    REGULATORY_USER_AGENT: "SahkarAI/1.0 (+https://<%= ENV.fetch("APP_HOST") %>)"
-    REGULATORY_BROWSER_USER_AGENT: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/128 Safari/537.36"
-    INCOME_TAX_FEED_URL: https://wmstatic-prd.incometaxindia.gov.in/circular-rss-feed/-/asset_publisher/bxhj/rss
-    KIMI_OCR_ENABLED: "true"
-    KIMI_OCR_TIMEOUT: "180"
-    KIMI_OCR_ATTEMPTS: "3"
 
     BROADCAST_CONNECTION: reverb
     REVERB_APP_ID: conformance
@@ -106,7 +98,6 @@ env:
     - DB_PASSWORD
     - REVERB_APP_SECRET
     - DEEPSEEK_API_KEY
-    - KIMI_API_KEY
     - RAZORPAY_KEY_ID
     - RAZORPAY_KEY_SECRET
     - RAZORPAY_WEBHOOK_SECRET
@@ -118,9 +109,9 @@ env:
     - AWS_SECRET_ACCESS_KEY
 <% end %>
 
-# Immutable regulatory originals must outlive image/container replacement. Web
-# serves downloads while workers acquire/extract, so every app role mounts the
-# same single-host Docker volume.
+# Stored files must outlive image/container replacement, and web and worker
+# roles both read and write them, so every app role mounts the same
+# single-host Docker volume.
 volumes:
   - "sahkarai_storage:/var/www/html/storage/app"
 

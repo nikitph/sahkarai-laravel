@@ -25,8 +25,6 @@ declare module '@inertiajs/core' {
                 tier: 'free' | 'tier_1' | 'tier_2' | 'tier_3';
                 role: 'individual_member' | 'saas_admin';
                 locale: 'en' | 'hi' | 'gu' | 'mr';
-                credits: number;
-                personalized_chat: boolean;
                 unread_notifications: number;
             } | null;
             realtime: {

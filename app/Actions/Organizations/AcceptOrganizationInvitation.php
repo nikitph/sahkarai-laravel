@@ -2,7 +2,6 @@
 
 namespace App\Actions\Organizations;
 
-use App\Actions\Billing\ApplyOrganizationSubscriptionEntitlements;
 use App\Enums\OrganizationSeatStatus;
 use App\Enums\SubscriptionStatus;
 use App\Enums\Tier;
@@ -14,8 +13,6 @@ use Illuminate\Validation\ValidationException;
 
 class AcceptOrganizationInvitation
 {
-    public function __construct(private readonly ApplyOrganizationSubscriptionEntitlements $entitlements) {}
-
     public function handle(Invitation $invitation, User $user): void
     {
         DB::transaction(function () use ($invitation, $user): void {
@@ -57,7 +54,6 @@ class AcceptOrganizationInvitation
                 'current_organization_id' => $invitation->organization_id,
                 'tier' => $subscription->tier,
             ]);
-            $this->entitlements->grantSeatActivationCredits($user, $subscription, $seat);
         }, attempts: 3);
     }
 }

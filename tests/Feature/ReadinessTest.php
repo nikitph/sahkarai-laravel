@@ -10,7 +10,7 @@ class ReadinessTest extends TestCase
     public function test_readiness_checks_database_cache_and_regulatory_storage(): void
     {
         Storage::fake('local');
-        config(['sahkarai.ingestion.storage_disk' => 'local']);
+        config(['sahkarai.storage_disk' => 'local']);
 
         $this->getJson('/ready')
             ->assertOk()

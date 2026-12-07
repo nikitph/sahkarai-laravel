@@ -1,5 +1,5 @@
 import { Head, router } from '@inertiajs/react';
-import { Building2, Check, UsersRound } from 'lucide-react';
+import { Building2, UsersRound } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-type Plan = { monthly_price: number; monthly_credits: number };
+type Plan = { monthly_price: number };
 type Discount = { min: number; max: number; percent: number };
 type Checkout = {
     key: string;
@@ -146,8 +146,7 @@ export default function TeamBilling({
                     </h1>
                     <p className="mt-2 text-muted-foreground">
                         Buy 2–25 seats. The owner uses one seat, and every
-                        active member receives the selected tier and its monthly
-                        credits.
+                        active member receives the selected tier.
                     </p>
                 </div>
 
@@ -219,13 +218,6 @@ export default function TeamBilling({
                                             ).toLocaleString('en-IN')}{' '}
                                             / seat
                                         </p>
-                                        {plan.monthly_credits > 0 && (
-                                            <p className="mt-3 flex items-center gap-1 text-xs">
-                                                <Check className="size-3 text-emerald-600" />
-                                                {plan.monthly_credits} credits
-                                                per seat
-                                            </p>
-                                        )}
                                     </button>
                                 ))}
                             </div>

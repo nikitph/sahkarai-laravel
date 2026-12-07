@@ -95,7 +95,7 @@ class ConformanceTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<meta property="og:site_name" content="SahkarAI">', false);
-        $response->assertSee('<meta property="og:title" content="SahkarAI — Regulatory intelligence">', false);
+        $response->assertSee('<meta property="og:title" content="SahkarAI — The intelligence layer for credit cooperatives">', false);
         $response->assertSee('<meta property="og:image" content="https://sahkar.ai/social-preview.png">', false);
         $response->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
     }

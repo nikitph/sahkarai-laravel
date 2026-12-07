@@ -3,12 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Ai\Agents\ProviderProbeAgent;
-use App\Ai\Agents\RegulatoryInterpretationAgent;
 use Illuminate\Console\Command;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Validator;
-use Laravel\Ai\Responses\StructuredAgentResponse;
 use RuntimeException;
 use Throwable;
 
@@ -45,45 +42,15 @@ class VerifyProviders extends Command
     private function verifyAi(): void
     {
         $provider = (string) config('sahkarai.ai.provider');
-        $model = (string) config('sahkarai.ai.interpretation_model');
         $key = (string) config("ai.providers.{$provider}.key");
         if ($key === '') {
             throw new RuntimeException("No API key is configured for the {$provider} provider.");
         }
 
-        $response = RegulatoryInterpretationAgent::make()->prompt(
-            <<<'PROMPT'
-Write an English (en) interpretation of this synthetic conformance document. The summary must contain 180-220 space-separated words. Count it before returning the structured response; a shorter abstract fails conformance.
-
-The regulator directs urban cooperative banks to review their cyber incident response plan, assign an accountable officer, conduct one annual exercise, and retain the exercise report. The direction takes effect on 2026-09-01. This synthetic text is used only to verify the configured AI provider and must not be stored as regulatory content.
-PROMPT,
-            provider: $provider,
-            model: $model,
-            timeout: 120,
-        );
-        if (! $response instanceof StructuredAgentResponse) {
-            throw new RuntimeException('The provider did not return Laravel AI SDK structured output.');
-        }
-
-        $payload = Validator::make($response->structured, [
-            'locale' => ['required', 'in:en'],
-            'summary' => ['required', 'string'],
-            'takeaways' => ['required', 'array', 'min:3', 'max:7'],
-            'glossary' => ['sometimes', 'array'],
-            'deadlines' => ['present', 'array'],
-            'applicability_tags' => ['present', 'array'],
-            'effective_date' => ['nullable', 'date_format:Y-m-d'],
-            'document_type' => ['required', 'string'],
-        ])->validate();
-        $words = count(preg_split('/\s+/u', trim($payload['summary']), -1, PREG_SPLIT_NO_EMPTY) ?: []);
-        if ($words < 150 || $words > 300) {
-            throw new RuntimeException("The structured summary contained {$words} words; expected 150-300.");
-        }
-
         $stream = ProviderProbeAgent::make()->stream(
             'Stream a one-sentence confirmation that provider conformance is working.',
             provider: $provider,
-            model: (string) config('sahkarai.ai.chat_model'),
+            model: (string) config('sahkarai.ai.model'),
             timeout: 120,
         );
         $eventCount = 0;
@@ -94,7 +61,7 @@ PROMPT,
             throw new RuntimeException('The provider returned no streaming text events.');
         }
 
-        $this->components->info("AI structured output and streaming verified through Laravel AI SDK ({$response->meta->provider} / {$response->meta->model}).");
+        $this->components->info("AI streaming verified through Laravel AI SDK ({$provider}).");
     }
 
     private function verifyRazorpay(): void
